@@ -12,12 +12,13 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('category');
-            $table->text('content');
-            $table->string('author')->default('YuukiYuna');
-            $table->date('published_at')->nullable();
-            $table->integer('reading_time')->default(5);
-            $table->integer('comments_count')->default(0);
             $table->string('color')->default('blue');
+            $table->string('image')->nullable();
+            $table->string('date')->nullable();
+            $table->string('author')->nullable();
+            $table->integer('reading_time')->default(0);
+            $table->integer('comments')->default(0);
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }

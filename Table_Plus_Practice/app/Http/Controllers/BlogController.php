@@ -8,7 +8,7 @@ class BlogController extends Controller
 {
     public function index()
     {
-        $blogs = Blog::latest()->get();
+        $blogs = Blog::all();
         return view('blog', compact('blogs'));
     }
 }
