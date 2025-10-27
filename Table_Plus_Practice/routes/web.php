@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
+use App\Http\Controllers\BlogController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -249,38 +250,6 @@ Route::post('/admin/logout', function (Request $request) {
     return redirect('/');
 });
 
-Route::get('/blog', function (Request $request) {
-    $posts = $request->session()->get('blog_posts', []);
-    return view('blog', ['posts' => $posts]);
-});
 
+Route::get('/blog', [BlogController::class, 'index']);
 
-Route::post('/blog', function (Request $request) {
-    $validated = $request->validate([
-        'title' => 'required|string|max:200',
-        'body' => 'required|string|max:4000',
-    ]);
-    $posts = $request->session()->get('blog_posts', []);
-    $posts[] = [
-        'title' => $validated['title'],
-        'body' => $validated['body'],
-        'time' => now()->toDateTimeString(),
-    ];
-    $request->session()->put('blog_posts', $posts);
-    return response()->json(['status' => 'ok', 'posts' => $posts]);
-});
-
-Route::delete('/blog/{index}', function (Request $request, $index) {
-    $posts = $request->session()->get('blog_posts', []);
-    if (isset($posts[$index])) {
-        array_splice($posts, $index, 1);
-        $request->session()->put('blog_posts', $posts);
-        return redirect('/blog');
-    }
-    return redirect('/blog');
-});
-
-Route::delete('/blog', function (Request $request) {
-    $request->session()->forget('blog_posts');
-    return response()->json(['status' => 'cleared']);
-});
