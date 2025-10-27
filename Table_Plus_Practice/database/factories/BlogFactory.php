@@ -2,25 +2,33 @@
 
 namespace Database\Factories;
 
+use App\Models\Blog;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 class BlogFactory extends Factory
 {
+    protected $model = Blog::class;
+
     public function definition(): array
     {
-        $colors = ['blue', 'purple', 'green', 'yellow', 'red'];
-        $categories = ['Tutorial', 'Tips', 'Teknologi', 'Update', 'Lainnya'];
+        // pastikan menggunakan Faker locale en_US secara eksplisit
+        $fakerEn = \Faker\Factory::create('en_US');
+
+        $title = $fakerEn->sentence();
+        $seed  = Str::slug($title) . '-' . $fakerEn->unique()->numberBetween(1, 9999);
 
         return [
-            'title' => $this->faker->sentence(6),
-            'description' => $this->faker->paragraph(4),
-            'category' => $this->faker->randomElement($categories),
-            'color' => $this->faker->randomElement($colors),
-            'author' => $this->faker->name(),
-            'reading_time' => $this->faker->numberBetween(5, 15),
-            'comments' => $this->faker->numberBetween(0, 20),
-            'date' => $this->faker->date('d M Y'),
-            'image' => $this->faker->imageUrl(800, 400, 'blog', true, 'Blog'),
+            'title' => $title,
+            'description' => $fakerEn->paragraph(),
+            // gunakan label kategori dalam bahasa Inggris
+            'category' => $fakerEn->randomElement(['Tutorial','Technology','Tips','Update']),
+            'color' => $fakerEn->randomElement(['blue','green','red','yellow']),
+            'author' => $fakerEn->name(),
+            'reading_time' => $fakerEn->numberBetween(1,15),
+            'comments' => $fakerEn->numberBetween(0,30),
+            'date' => $fakerEn->dateTimeBetween('-1 year','now')->format('Y-m-d H:i:s'),
+            'image' => "https://picsum.photos/seed/{$seed}/800/400",
         ];
     }
 }

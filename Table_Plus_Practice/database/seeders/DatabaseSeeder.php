@@ -8,7 +8,6 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Tambahkan BlogSeeder di sini
         $this->call([
             BlogSeeder::class,
         ]);
