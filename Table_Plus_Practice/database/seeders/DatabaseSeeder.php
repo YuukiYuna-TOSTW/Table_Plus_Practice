@@ -11,5 +11,12 @@ class DatabaseSeeder extends Seeder
         $this->call([
             BlogSeeder::class,
         ]);
+
+        $this->call([
+            ExperienceSeeder::class,
+            SkillSeeder::class,
+            ProjectSeeder::class,
+        ]);
+
     }
 }
